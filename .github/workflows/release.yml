@@ -24,7 +24,9 @@ jobs:
         id: pack
         shell: bash
         run: |
-          package_file="$(npm pack --silent)"
+          npm pack --silent
+          package_file="prose-topo-${GITHUB_REF_NAME#v}.tgz"
+          test -f "$package_file"
           echo "file=$package_file" >> "$GITHUB_OUTPUT"
       - name: Publish GitHub Release
         env:

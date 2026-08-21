@@ -2,12 +2,12 @@
 
 ## Local gate
 
-- [ ] `npm ci --ignore-scripts`
-- [ ] `npx playwright install chromium`
-- [ ] `npm run verify`
-- [ ] `git diff --check`
-- [ ] `git status --short` is empty
-- [ ] `git shortlog -sne HEAD` contains only intended contributors
+- [x] `npm ci --ignore-scripts`
+- [x] `npx playwright install chromium`
+- [x] `npm run verify`
+- [x] `git diff --check`
+- [x] `git status --short` is empty
+- [x] `git shortlog -sne HEAD` contains only intended contributors
 
 ## Public gate
 
