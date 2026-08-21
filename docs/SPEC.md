@@ -56,6 +56,7 @@ The interface must remain usable at 320, 768, 1024, and 1440 CSS pixels and with
 - Canvas: width 480–2400, height 360–1800.
 - Contours: 3–18.
 - Grid: derived internally and capped at 180 × 135 samples.
+- Title: 1–160 Unicode code points.
 
 Validation belongs only at the public API, CLI, and browser input boundaries.
 

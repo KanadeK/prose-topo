@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+      - name: Pack
+        id: pack
+        shell: bash
+        run: |
+          package_file="$(npm pack --silent)"
+          echo "file=$package_file" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          "${{ steps.pack.outputs.file }}"
+          examples/generated/prose-topo-sample.svg
+          examples/generated/prose-topo-sample.json
+          --verify-tag
+          --title "ProseTopo $GITHUB_REF_NAME"
+          --generate-notes
