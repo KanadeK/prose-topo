@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn prose into deterministic, traceable topographic SVG maps—entirely in your browser."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ProseTopo — write a landscape</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to the map maker</a>
+
+    <header class="masthead">
+      <a class="wordmark" href="./" aria-label="ProseTopo home">
+        <span class="wordmark-mark" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span>ProseTopo</span>
+      </a>
+      <a class="source-link" href="https://github.com/KanadeK/prose-topo">
+        Source on GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="workspace">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">TEXT → TERRAIN / 文字成山</p>
+        <h1 id="page-title">Write a landscape.</h1>
+        <p class="lede">
+          Words become peaks. Repetition raises ranges. Sentences cut passes and
+          paragraphs form islands—all as editable SVG.
+        </p>
+        <p class="privacy-note">
+          <span aria-hidden="true"></span>
+          Local by design. Your passage stays in this tab.
+        </p>
+      </section>
+
+      <section class="workbench" aria-label="ProseTopo map maker">
+        <form id="generator-form" class="controls">
+          <div class="section-number" aria-hidden="true">01 / SOURCE</div>
+
+          <label for="map-title">Map title</label>
+          <input
+            id="map-title"
+            name="title"
+            type="text"
+            maxlength="160"
+            value="Where Words Become Terrain / 文字成山"
+          />
+
+          <div class="label-row">
+            <label for="passage">Passage</label>
+            <output id="character-count" for="passage">0 / 100,000</output>
+          </div>
+          <textarea
+            id="passage"
+            name="passage"
+            rows="15"
+            maxlength="100000"
+            spellcheck="true"
+          ></textarea>
+
+          <div class="option-grid">
+            <div>
+              <label for="theme">Theme</label>
+              <select id="theme" name="theme">
+                <option value="atlas">Field atlas</option>
+                <option value="ink">Survey ink</option>
+                <option value="night">Night chart</option>
+              </select>
+            </div>
+            <div>
+              <div class="label-row">
+                <label for="levels">Contour levels</label>
+                <output id="levels-value" for="levels">9</output>
+              </div>
+              <input
+                id="levels"
+                name="levels"
+                type="range"
+                min="3"
+                max="18"
+                value="9"
+              />
+            </div>
+          </div>
+
+          <button class="primary-action" type="submit">
+            Generate map <span aria-hidden="true">→</span>
+          </button>
+          <p id="generation-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="output" aria-labelledby="output-title">
+          <div class="output-heading">
+            <div>
+              <p class="section-number" aria-hidden="true">02 / TERRAIN</p>
+              <h2 id="output-title">Contour plate</h2>
+            </div>
+            <div class="metric-strip" aria-label="Map statistics">
+              <span><strong data-testid="token-count">0</strong> words</span>
+              <span><strong data-testid="unique-count">0</strong> unique</span>
+              <span><strong data-testid="paragraph-count">0</strong> islands</span>
+            </div>
+          </div>
+
+          <div
+            id="map-preview"
+            class="map-preview"
+            tabindex="0"
+            aria-label="Generated topographic map preview"
+          ></div>
+
+          <div class="output-actions">
+            <button id="download-svg" type="button" disabled>Download SVG</button>
+            <button id="download-json" type="button" disabled>Download JSON</button>
+          </div>
+
+          <div class="trace-panel">
+            <div>
+              <p class="section-number" aria-hidden="true">03 / TRACE</p>
+              <h3>Highest word peaks</h3>
+            </div>
+            <ol id="token-legend" aria-label="Highest word peaks"></ol>
+          </div>
+        </section>
+      </section>
+
+      <section class="method" aria-labelledby="method-title">
+        <div>
+          <p class="eyebrow">THE MAPPING</p>
+          <h2 id="method-title">A picture with receipts.</h2>
+        </div>
+        <ol>
+          <li><strong>Segment</strong><span>Unicode-aware words and sentences</span></li>
+          <li><strong>Place</strong><span>Stable peaks grouped into paragraph islands</span></li>
+          <li><strong>Contour</strong><span>Marching squares over the scalar field</span></li>
+          <li><strong>Trace</strong><span>JSON links every point back to a word</span></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <span>Open source · MIT · no telemetry</span>
+      <span>Built for editable, inspectable artifacts.</span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
