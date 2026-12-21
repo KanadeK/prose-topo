@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KanadeK/prose-topo/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/prose-topo/actions/workflows/ci.yml)
 [![Pages](https://github.com/KanadeK/prose-topo/actions/workflows/pages.yml/badge.svg)](https://kanadek.github.io/prose-topo/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2d6652.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **Turn prose into deterministic, traceable topographic SVG maps.** Words become peaks, repeated words rise higher, sentence structure sets their paths, and paragraphs form islands.
 
@@ -118,4 +118,4 @@ The v0.1 release deliberately excludes semantic embeddings, sentiment claims, ra
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the test-first workflow and [SECURITY.md](SECURITY.md) for private vulnerability reporting. The project is released under the [MIT License](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the test-first workflow and [SECURITY.md](SECURITY.md) for private vulnerability reporting. The project is released under the [MITNC-1.0](LICENSE).

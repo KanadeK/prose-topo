@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KanadeK/prose-topo/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/prose-topo/actions/workflows/ci.yml)
 [![Pages](https://github.com/KanadeK/prose-topo/actions/workflows/pages.yml/badge.svg)](https://kanadek.github.io/prose-topo/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2d6652.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **把文章变成确定、可追溯、可编辑的地形 SVG。** 每个词都是山峰，重复词会抬高山脉，句子形成路径，段落形成岛屿。
 
@@ -96,4 +96,4 @@ npm run audit:prod
 
 v0.1 不包含语义嵌入、情感分析、3D、位图导出、云存储、账户、遥测或拖拽编辑器。这些不是尚未实现的占位入口。
 
-架构、威胁边界与贡献方式分别见 [架构](docs/ARCHITECTURE.md)、[威胁模型](docs/THREAT_MODEL.md)、[贡献指南](CONTRIBUTING.md) 和 [安全策略](SECURITY.md)。项目采用 [MIT License](LICENSE)。
+架构、威胁边界与贡献方式分别见 [架构](docs/ARCHITECTURE.md)、[威胁模型](docs/THREAT_MODEL.md)、[贡献指南](CONTRIBUTING.md) 和 [安全策略](SECURITY.md)。项目采用 [MITNC-1.0](LICENSE)。
